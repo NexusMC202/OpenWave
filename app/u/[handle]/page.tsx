@@ -1,0 +1,7 @@
+import { eq } from "drizzle-orm";
+import { notFound } from "next/navigation";
+import { getDb } from "../../../db";
+import { profiles } from "../../../db/schema";
+
+export const dynamic="force-dynamic";
+export default async function PublicProfile({params}:{params:Promise<{handle:string}>}){const {handle}=await params;const [profile]=await getDb().select().from(profiles).where(eq(profiles.handle,handle)).limit(1);if(!profile)notFound();return <main className={`public-profile accent-${profile.accent}`}><header className="profile-top shell"><a href="/" className="brand"><b>O</b><strong>OpenWave</strong></a><a href="/">Вернуться к музыке</a></header><section className="public-card shell"><div className="profile-banner"><div className="profile-wave"/></div><div className={`profile-avatar frame-${profile.frameStyle}`}><span>{profile.displayName.slice(0,1).toUpperCase()}</span></div><div className="public-title"><span>АВТОР OPENWAVE</span><h1 className={`name-${profile.nameStyle}`}>{profile.displayName}</h1><p>@{profile.handle} · {profile.followers} подписчиков</p><button>＋ Подписаться</button></div><p className="public-bio">{profile.bio}</p><div className="profile-stats"><div><strong>0</strong><span>релизов</span></div><div><strong>0</strong><span>прослушиваний</span></div><div><strong>2026</strong><span>на OpenWave</span></div></div><div className="empty-releases"><span>♫</span><h2>Здесь скоро появится музыка</h2><p>Автор ещё не опубликовал ни одного релиза.</p></div></section></main>}

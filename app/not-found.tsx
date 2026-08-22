@@ -1,0 +1,1 @@
+export default function NotFound(){return <main className="state-page"><div className="state-card"><span>404</span><h1>Эта волна затихла</h1><p>Страница или профиль не найдены. Возможно, автор изменил ссылку.</p><div><a className="state-primary" href="/">Вернуться к музыке</a></div></div></main>}
