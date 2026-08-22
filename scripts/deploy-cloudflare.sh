@@ -23,7 +23,7 @@ fs.writeFileSync("/tmp/openwave-d1.json", JSON.stringify({
     binding: "DB",
     database_name: "openwave-db",
     database_id: databaseId,
-    migrations_dir: "./drizzle"
+    migrations_dir: process.cwd() + "/drizzle"
   }]
 }));
 ' "$database_id"
